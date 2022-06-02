@@ -1,4 +1,4 @@
-The framework allows to log sent messages for each GUILD/USER (if you set the "generate_log" to True inside the [**GUILD**](#frameworkguild) or [**USER**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser) object).
+The framework allows to log sent messages for each GUILD/USER (if you set the "generate_log" to True inside the [**GUILD**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or [**USER**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser) object).
 There are 2 different types of logs:
 - [Relational database logs (MSSQL)](#relational-database-log)
 
@@ -146,7 +146,7 @@ History
 The logs are saved in the following format (JSON keys):
 - name  -- The display name of the guild or an user
 - id    -- The discord's snowflake ID of the guild or the user
-- type  -- The type of object that created this log ([GUILD](#frameworkguild) or [USER](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser))
+- type  -- The type of object that created this log ([GUILD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or [USER](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser))
 - message_history   -- A list of all the message logs, this is dependent on the type of [**xxxMESSAGE**](#frameworkxxxmessage):
   - for **TextMESSAGE**:
     - sent_data -- contains the information about the sent data, can contain (the following keys are only present if that type of data was sent):
