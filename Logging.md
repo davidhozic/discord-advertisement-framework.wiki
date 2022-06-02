@@ -11,8 +11,8 @@ This type of logging enables saving logs to a remote server inside the database.
 In addition to being smaller in size, they are also easier to manage and view and proccess.
 
 ## **Usage**
-To use a SQL base for logging, you need to pass the [**run()**](#frameworkrun) function with the
-sql_manager parameter and pass it the [**LoggerSQL**](#frameworkloggersql) object.
+To use a SQL base for logging, you need to pass the [**run()**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Functions#frameworkrun) function with the
+sql_manager parameter and pass it the [**LoggerSQL**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkloggersql) object.
 ```py
   import framework as fw
   
@@ -50,8 +50,8 @@ sql_manager parameter and pass it the [**LoggerSQL**](#frameworkloggersql) objec
   - sent_data: int ~ Foreign key pointing to a row inside the [**DataHISTORY**](#dbdatahistory) table.
   - message_type: int ~ Foreign key identificator pointing to a entry inside the [**MessageTYPE**](#dbmessagetype) table.
   - guild_id: int ~ (Internal id) Foreign key pointing to [**GuildUSER**](#dbguilduser) table
-  - message_mode: int ~ Foreign key pointing to [**MessageMODE**](#dbmessagemode) table. This is non-null only for [**DirectMESSAGE**](#frameworkdirectmessage) and [**TextMESSAGE**](#frameworktextmessage)
-  - dm_success: bit ~ Only for [**DirectMESSAGE**](#frameworkdirectmessage). This is set to 1 if the sent attempt was **successful** or 0 if the sent attempt was **unsuccessful**
+  - message_mode: int ~ Foreign key pointing to [**MessageMODE**](#dbmessagemode) table. This is non-null only for [**DirectMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage) and [**TextMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage)
+  - dm_success: bit ~ Only for [**DirectMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage). This is set to 1 if the sent attempt was **successful** or 0 if the sent attempt was **unsuccessful**
   - dM_reason: str ~  This not null only if **dm_success** is set to 0, in that case it contains the string representation of the error that caused the message send attempt to be unsuccessful.
   - timestamp: datetime ~ The timestamp of the message send attempt.
   
@@ -147,7 +147,7 @@ The logs are saved in the following format (JSON keys):
 - name  -- The display name of the guild or an user
 - id    -- The discord's snowflake ID of the guild or the user
 - type  -- The type of object that created this log ([GUILD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or [USER](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser))
-- message_history   -- A list of all the message logs, this is dependent on the type of [**xxxMESSAGE**](#frameworkxxxmessage):
+- message_history   -- A list of all the message logs, this is dependent on the type of [**xxxMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkxxxmessage):
   - for **TextMESSAGE**:
     - sent_data -- contains the information about the sent data, can contain (the following keys are only present if that type of data was sent):
       - sent_text -- the text that was sent
