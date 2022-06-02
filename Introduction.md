@@ -1,7 +1,7 @@
 Welcome to the Discord Advertisement Framework.<br>
 The framework is a small framework that allows you to easily write your own **shilling**/advertisement application.
 
-### Key Features:
+## Key Features
 
 - Advertisement to multiple guilds/users
 
