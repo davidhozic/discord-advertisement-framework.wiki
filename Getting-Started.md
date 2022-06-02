@@ -3,11 +3,11 @@ Because I believe reading documention can be a bit boring, I prepaired some exam
 Examples folder: [Examples folder](Examples).
 <br>
 
-# **Getting Started**
+## **Getting Started**
 
 This section tells you how to quickly setup everything and begin shilling. <br>
 
-## **Defining the server list**
+### **Defining the server list**
 First you need to import the framework and define the server (GUILD/USER) list.
 ```py
 import framework as fw
@@ -83,7 +83,7 @@ async def user_init():
         )
 ```
 
-## **Starting the framework**
+### **Starting the framework**
 After you've defined the server list, all you need to do now is start the framework
 by running the [**run()**](#frameworkrun) function and the framework will be shilling.
 ```py
@@ -127,7 +127,7 @@ fw.run(
 ```
 The [**run()**](#frameworkrun) function takes other parameters as well, for more details see [**framework.run()**](#frameworkrun).
 
-## **Obtaining account TOKEN**
+### **Obtaining account TOKEN**
 To obtain the token for a **BOT** account go to [Discord Developer Portal](https://discord.com/developers/applications), to your application -> bot and copy the token. <br>
 To obtain the token for an **USER** account see [YouTube - obtaining user token](https://www.youtube.com/results?search_query=discord+user+account+token). 
 If the token is for an **USER** account you also need to set `is_user` to `True` inside the [**framework.run()**](#frameworkrun) function.
