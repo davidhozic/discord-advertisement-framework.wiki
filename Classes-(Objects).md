@@ -1,11 +1,11 @@
 ## framework.**LoggerSQL**
 
 This class is used to create the SQL manager objects in case you want to use SQL based logging instead of file logging.
-It is used as the *sql_manager* argument to the [framework.**run()**](#frameworkrun) function.<br>
+It is used as the *sql_manager* argument to the [framework.**run()**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Functions#frameworkrun) function.<br>
 
 **\*NOTE:** The database must already exist! However it can be completely empty, no need to manually create the schema.
 
-For more details see [**Logging**](#logging).
+For more details see [**Logging**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Logging).
 
 ### **Parameters**
 
@@ -39,7 +39,7 @@ The **EMBED** class is an inherited class from discord.Embed meaning it has the 
   - Author icon (author_icon) - URL to author's icon
   - Author image(image)       - URL to an image (placed at the bottom)
   - Thumbnail (thumbnail)     - URL for a thumbnail (placed top right)
-  - Fields (fields)           - list of [EmbedFIELD](#frameworkembed_field) objects   
+  - Fields (fields)           - list of [EmbedFIELD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkembedfield) objects   
 
 ### **Methods**
 
@@ -60,7 +60,7 @@ The **EMBED** class is an inherited class from discord.Embed meaning it has the 
 | ------------------------------------------------------------ |
 | This is only available to use if running on a **bot account**. |
 
-The **EmbedFIELD** is used with combination of [framework.**EMBED**:](#frameworkembed) as one of it's parameters that represents one of the fields inside the embedded message.
+The **EmbedFIELD** is used with combination of [framework.**EMBED**:](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkembed) as one of it's parameters that represents one of the fields inside the embedded message.
 
 ### **Parameters**
 
@@ -95,7 +95,7 @@ The **GUILD** object represents a server to which messages will be sent.
 ### **Parameters**
 
 - **guild_id** - identificator which can be obtain by enabling [developer mode](https://techswift.org/2020/09/17/how-to-enable-developer-mode-in-discord/) in discord's settings and afterwards right-clicking on the server/guild icon in the server list and clicking **"Copy ID"**,
-- **messages_to_send** - List of [**TextMESSAGE**](#frameworktextmessage) and/or [**VoiceMESSAGE**](#frameworkvoicemessage)  objects
+- **messages_to_send** - List of [**TextMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage) and/or [**VoiceMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkvoicemessage)  objects
 - **generate_log** - bool variable, if True it will generate a file log for each message send attempt.
 
 ```py
@@ -122,7 +122,7 @@ The **USER** object represents a user to which **direct messages** will be sent.
 ### **Parameters**
 
 - **user_id** - identificator which can be obtain by enabling [developer mode](https://techswift.org/2020/09/17/how-to-enable-developer-mode-in-discord/) in discord's settings and afterwards right-clicking on the server/guild icon in the server list and clicking **"Copy ID"**,
-- **messages_to_send** - List of [**DirectMESSAGE**](#frameworkdirectmessage) objects
+- **messages_to_send** - List of [**DirectMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage) objects
 - **generate_log** - bool variable, if True it will generate a file log for each message send attempt.
 
 ### **Example**
@@ -148,9 +148,9 @@ framework.USER(
 
 The framework has 3 types of MESSAGE objects:
 
-- [**Text**MESSAGE](#frameworktextmessage)
-- [**Direct**MESSAGE](#frameworkdirectmessage)
-- [**Voice**MESSAGE](#frameworkvoicemessage)
+- [**Text**MESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage)
+- [**Direct**MESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage)
+- [**Voice**MESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkvoicemessage)
 
 , where the **Text**MESSAGE and **Direct**MESSAGE are very simillar with the difference being **Direct**MESSAGE is for direct messages (DMs).
 
@@ -159,7 +159,7 @@ The framework has 3 types of MESSAGE objects:
 Since all the classes inherit the **Base**MESSAGE class, they share certain parameters:
 
 - **start_period** and **end_period**: `int` - The parameters specify the period on which framework will
-  try to send messages and also (if you are using the [data_function](#frameworkdatafunction)), the period on which your data function wil be called.
+  try to send messages and also (if you are using the [data_function](https://github.com/davidhozic/discord-advertisement-framework/wiki/Decorators#frameworkdata_function)), the period on which your data function wil be called.
     - **start_period** can be one of the 2:
       - **Integer >= 0**: the period will be randomly choosen between **start_period** and **end_period**, and it is randomized after each send attempt.
       - **None**: The sending period will be equal to the **end_period**
@@ -174,15 +174,15 @@ The **Text**MESSAGE class represents a message that will be sent into **text cha
 
 ### **Parameters**
 
-Additionally to the [common parameters](#common-parameters) the **Text**MESSAGE accepts the following parameters:
+Additionally to the [common parameters](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#common-parameters) the **Text**MESSAGE accepts the following parameters:
 
 - **data** - The data parameter is the actual data that will be sent using discord's API. The **data types** of this parameter can be: 
 
   - **str** (normal text),
 
-  - [framework.**EMBED**](#frameworkembed),
+  - [framework.**EMBED**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkembed),
 
-  - [framework.**FILE**](#frameworkfile),
+  - [framework.**FILE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkfile),
 
   - **list/tuple** containing the above listed types (maximum 1 str, 1 embed and up to 10 files)
 
@@ -194,7 +194,7 @@ Additionally to the [common parameters](#common-parameters) the **Text**MESSAGE 
     - Return: The function **must** return any of the **above data types** or the **None** object if no data is ready to be sent.<br>
       If **None** is returned by the function, the framework will skip the send attempt and retry after it's **configured period**. For example you could make the framework call your function on more regular intervals and then decide within the function if anything is to be returned and if nothing is to be returned, you would return None.
 
-    - **IMPORANT:** if you decide to use an user defined function as the data parameter, you **MUST** use the [framework.**data_function**](#frameworkdatafunction) decorator on it.
+    - **IMPORANT:** if you decide to use an user defined function as the data parameter, you **MUST** use the [framework.**data_function**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Decorators#frameworkdata_function) decorator on it.
       When you pass the function to the data parameter, pass it in the next format:
 
       | **NOTE 1**:                                                  |
@@ -252,14 +252,14 @@ framework.TextMESSAGE(
 ## framework.**DirectMESSAGE**
 
 The **Direct**MESSAGE represents a message that is sent into direct messages of an user. It used with USER class as the **messages_to_send** parameter.<br>
-Apart from being sent into direct messages it is very simillar to the [framework.**TextMESSAGE**](#frameworktextmessage).
+Apart from being sent into direct messages it is very simillar to the [framework.**TextMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage).
 
 ### **Parameters**
 
-Additionally to the [common parameters](#common-parameters) the **Direct**MESSAGE accepts the following parameters:
+Additionally to the [common parameters](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#common-parameters) the **Direct**MESSAGE accepts the following parameters:
 
-- data - This is exactly the same as the data parameter for the [**Text**MESSAGE parameters](#frameworktextmessage), please refer to it's parameters section.
-- mode - This is exactly the same as the data parameter for the [**Text**MESSAGE parameters](#frameworktextmessage), please refer to it's parameters section.
+- data - This is exactly the same as the data parameter for the [**Text**MESSAGE parameters](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage), please refer to it's parameters section.
+- mode - This is exactly the same as the data parameter for the [**Text**MESSAGE parameters](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage), please refer to it's parameters section.
 
 ### **Example**
 
@@ -300,15 +300,15 @@ The **Voice**MESSAGE represents a message that will be **streamed** into an audi
 
 ### **Parameters**
 
-Additionally to the [common parameters](#common-parameters) the **Voice**MESSAGE accepts the following parameters:
+Additionally to the [common parameters](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#common-parameters) the **Voice**MESSAGE accepts the following parameters:
 
 - **channel_ids** - List of IDs of all the channels you want data to be sent into.
 - data - this parameter represents the data that is actually send to Discord. It can be:
-  - [framework.**AUDIO**](#frameworkaudio) - This class represents an audio file that is going to be streamed.
+  - [framework.**AUDIO**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkaudio) - This class represents an audio file that is going to be streamed.
   - **list** containing one audio file, if more are given, only the last is considered. This is allowed only for analogity with the TextMESSAGE and DirectMESSAGE data parameters.
   - **Function** defined by the user:
     - Return: The function **must** return any of the **above data types** or the **None** object if no data is ready to be sent.<br>
-    - Other rules here are the same as in [framework.**TextMESSAGE** function parameter](#text_msg_param_function)
+    - Other rules here are the same as in [framework.**TextMESSAGE** function parameter](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#text_msg_param_function)
 
 ### **Example**
 
