@@ -2,7 +2,7 @@
 
 ## framework.**data_function**
 
-- This decorator accepts a function as it's parameter and then returns a object that will be called by the framework. To use an **user defined function as parameter** to the [framework.TextMESSAGE/framework.VoiceMESSAGE/DirectMESSAGE](#frameworkxxxmessage) data parameter, you **MUST** use this decorator beforehand. Please see the **Examples** folder.
+- This decorator accepts a function as it's parameter and then returns a object that will be called by the framework. To use an **user defined function as parameter** to the [framework.TextMESSAGE/framework.VoiceMESSAGE/DirectMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkxxxmessage) data parameter, you **MUST** use this decorator beforehand. Please see the **Examples** folder.
 - Usage:
     ```py
     import datetime
