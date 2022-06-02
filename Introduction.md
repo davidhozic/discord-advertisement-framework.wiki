@@ -7,7 +7,7 @@ The framework is a small framework that allows you to easily write your own **sh
 
 - Direct messages (user), voice channels(guild), text channels(guild)
 
-- Message attempt [logging](#Logging) (SQL Server or JSON files)
+- Message attempt [logging](https://github.com/davidhozic/discord-advertisement-framework/wiki/Logging) (SQL Server or JSON files)
 
 - Periodic advertisements in either fixed or randomized time ranges
 
