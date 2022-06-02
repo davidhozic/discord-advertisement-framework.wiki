@@ -2,11 +2,11 @@
 ### **Parameters**
 - token             : str       - access token for account
 - intents           : discord.Intents - Intents the client should have (gateway events, see https://docs.pycord.dev/en/master/intents.html)
-- server_list       : list      - List of [framework.GUILD](#frameworkguild) objects
+- server_list       : list      - List of [framework.GUILD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) objects
 - is_user           : bool      - Set to True if token is from an user account and not a bot account
 - user_callback     : function  - User callback async function (gets called after framework is ran, but before initialization of any objects)
 - server_log_output : str       - Path where the server log files will be created (in case SQL logging is not used)
-- sql_manager       : [LoggerSQL](#frameworkloggersql) - SQL controller object used to save logs into the database
+- sql_manager       : [LoggerSQL](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkloggersql) - SQL controller object used to save logs into the database
 - debug             : bool      - Print trace message to the console,
                                   usefull for debugging if you feel like something is not working
 ```py
@@ -40,9 +40,9 @@ It is used to fully shutdown the framework and then **exit** out of the program.
 
 ## framework.**add_object**
 ### **Description**
-Takes either [xxxMESSAGE](#frameworkxxxmessage), [GUILD](#frameworkguild) or [USER](#frameworkuser) and adds it into the framework.
-If the object is [xxxMESSAGE](#frameworkxxxmessage), it also accepts the guild_id parameter and then it adds the message into the GUILD/USER object that matches the guild_id.
-If the object is [GUILD](#frameworkguild) or [USER](#frameworkuser), then the object is added into the shilling list.
+Takes either [xxxMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkxxxmessage), [GUILD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or [USER](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser) and adds it into the framework.
+If the object is [xxxMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkxxxmessage), it also accepts the guild_id parameter and then it adds the message into the GUILD/USER object that matches the guild_id.
+If the object is [GUILD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or [USER](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser), then the object is added into the shilling list.
 
 ### **Return**
 Returns True on success, False on failure
