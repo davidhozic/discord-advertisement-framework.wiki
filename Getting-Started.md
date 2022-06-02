@@ -1,6 +1,6 @@
 ## **Examples**
 Because I believe reading documention can be a bit boring, I prepaired some examples in the Examples folder which should show everying you might want to do.<br>
-Examples folder: [Examples folder](Examples).
+Examples folder: [Examples folder](https://github.com/davidhozic/discord-advertisement-framework/tree/master/Examples)
 <br>
 
 ## **Getting Started**
@@ -17,7 +17,7 @@ servers = [
 ]
 
 ```
-The list should contain [**GUILD**](#frameworkguild) or/and [**USER**](#frameworkuser) objects. <br>
+The list should contain [**GUILD**](httpshttps://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or/and [**USER**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser) objects. <br>
 ```py
 import framework as fw
 
@@ -44,11 +44,11 @@ servers = [
 ]
 ```
 **For help with other parameters and more detailed description of what each parameter does,
-see [**xxxMESSAGE**](#frameworkxxxmessage) and [**GUILD**](#frameworkguild), [**USER**](#frameworkuser)**
+see [**xxxMESSAGE**](#frameworkxxxmessage) and [**GUILD**](httpshttps://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild), [**USER**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser)**
 
 
 
-The list **can also be defined automatically** via the user callback function (see [**run()** function](#frameworkrun))
+The list **can also be defined automatically** via the user callback function (see [**run()** function](https://github.com/davidhozic/discord-advertisement-framework/wiki/Functions#frameworkrun))
 
 ```py
 import framework as fw
@@ -85,7 +85,7 @@ async def user_init():
 
 ### **Starting the framework**
 After you've defined the server list, all you need to do now is start the framework
-by running the [**run()**](#frameworkrun) function and the framework will be shilling.
+by running the [**run()**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Functions#frameworkrun) function and the framework will be shilling.
 ```py
 import framework as fw
 
@@ -125,9 +125,9 @@ fw.run(
   user_callback=user_init
 )
 ```
-The [**run()**](#frameworkrun) function takes other parameters as well, for more details see [**framework.run()**](#frameworkrun).
+The [**run()**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Functions#frameworkrun) function takes other parameters as well, for more details see [**framework.run()**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Functions#frameworkrun).
 
 ### **Obtaining account TOKEN**
 To obtain the token for a **BOT** account go to [Discord Developer Portal](https://discord.com/developers/applications), to your application -> bot and copy the token. <br>
 To obtain the token for an **USER** account see [YouTube - obtaining user token](https://www.youtube.com/results?search_query=discord+user+account+token). 
-If the token is for an **USER** account you also need to set `is_user` to `True` inside the [**framework.run()**](#frameworkrun) function.
+If the token is for an **USER** account you also need to set `is_user` to `True` inside the [**framework.run()**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Functions#frameworkrun) function.
