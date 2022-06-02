@@ -13,4 +13,4 @@ The framework is a small framework that allows you to easily write your own **sh
 
 - Advertisement data can be **static**: up to 1 string, 1 embed and up to 10 files (DM / text channels) or 1 audio file (voice channels)
   
-   or  **dynamically obtained** via the [**data_function**](#frameworkdatafunction) (returns any of the above types)
+   or  **dynamically obtained** via the [**data_function**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Decorators#frameworkdata_function) (returns any of the above types)
