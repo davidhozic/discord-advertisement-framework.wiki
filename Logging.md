@@ -263,62 +263,62 @@ History
 |           └─── #David's dungeon.json
 ```
 The logs are saved in the following format (JSON keys):
-- name  -- The display name of the guild or an user
-- id    -- The discord's snowflake ID of the guild or the user
-- type  -- The type of object that created this log ([GUILD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or [USER](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser))
-- message_history   -- A list of all the message logs, this is dependent on the type of [**xxxMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkxxxmessage):
+- name  ~ The display name of the guild or an user
+- id    ~ The discord's snowflake ID of the guild or the user
+- type  ~ The type of object that created this log ([GUILD](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkguild) or [USER](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkuser))
+- message_history   ~ A list of all the message logs, this is dependent on the type of [**xxxMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkxxxmessage):
   - for **TextMESSAGE**:
-    - sent_data -- contains the information about the sent data, can contain (the following keys are only present if that type of data was sent):
-      - sent_text -- the text that was sent
-      - sent_embed -- The embed that was sent, can contain the following (it only contains certain item if it was specified in the embed):
+    - sent_data ~ contains the information about the sent data, can contain (the following keys are only present if that type of data was sent):
+      - sent_text ~ the text that was sent
+      - sent_embed ~ The embed that was sent, can contain the following (it only contains certain item if it was specified in the embed):
         - title
         - author
         - thumbnail
         - image
         - description
         - color
-        - fields -- list of the embedded fields, each field contains:
-        	- inline -- bool variable that specifies if the field was inline with the prev. or next field
-        	- name   -- name of the field
-        	- content -- text inside the field body
-      - sent_files -- List of paths to the sent files
-    - channels -- dictionary of channels, contains:
-      - successful -- list of channels that the message was successfuly sent to, contains:
+        - fields ~ list of the embedded fields, each field contains:
+        	- inline ~ bool variable that specifies if the field was inline with the prev. or next field
+        	- name   ~ name of the field
+        	- content ~ text inside the field body
+      - sent_files ~ List of paths to the sent files
+    - channels ~ dictionary of channels, contains:
+      - successful ~ list of channels that the message was successfuly sent to, contains:
         - name
         - id
-      - failed  -- list of channels that the message failed to be sent to, contains:
+      - failed  ~ list of channels that the message failed to be sent to, contains:
         - name
         - id
         - reason
-    - type  -- This is always TextMESSAGE
-    - mode  -- The sending mode ("send", "edit", "clear-send")
-    - index -- Index of the log, new items are added to the top of the list
-    - timestamp -- The timestamp of the message
+    - type  ~ This is always TextMESSAGE
+    - mode  ~ The sending mode ("send", "edit", "clear-send")
+    - index ~ Index of the log, new items are added to the top of the list
+    - timestamp ~ The timestamp of the message
 
   - for **VoiceMESSAGE**:
-    - streamed_audio -- The audio file that was streamed to the channels
-    - channels -- dictionary of channels, contains:
-      - successful -- list of channels that the message was successfuly sent to, contains:
+    - streamed_audio ~ The audio file that was streamed to the channels
+    - channels ~ dictionary of channels, contains:
+      - successful ~ list of channels that the message was successfuly sent to, contains:
         - name
         - id
-      - failed  -- list of channels that the message failed to be sent to, contains:
+      - failed  ~ list of channels that the message failed to be sent to, contains:
         - name
         - id
         - reason
-    - type  -- This is always VoiceMESSAGE
-    - index -- Index of the log, new items are added to the top of the list
-    - timestamp -- The timestamp of the message
+    - type  ~ This is always VoiceMESSAGE
+    - index ~ Index of the log, new items are added to the top of the list
+    - timestamp ~ The timestamp of the message
 
   - for **DirectMESSAGE**:
-    - sent_data -- contains the information about the sent data, can contain (the following keys are only present if that type of data was sent):
+    - sent_data ~ contains the information about the sent data, can contain (the following keys are only present if that type of data was sent):
       - This is exactly the same as in **TextMESSAGE**
-    - success_info -- dictionary containing:
-      - success -- bool variable that signals that sending was successful
-      - reason -- [only present if success is false] The reason why sending failed
-    - type  -- This is always DirectMESSAGE
-    - mode  -- The sending mode ("send", "edit", "clear-send")
-    - index -- Index of the log, new items are added to the top of the list
-    - timestamp -- The timestamp of the message
+    - success_info ~ dictionary containing:
+      - success ~ bool variable that signals that sending was successful
+      - reason ~ [only present if success is false] The reason why sending failed
+    - type  ~ This is always DirectMESSAGE
+    - mode  ~ The sending mode ("send", "edit", "clear-send")
+    - index ~ Index of the log, new items are added to the top of the list
+    - timestamp ~ The timestamp of the message
 
 ## **Example**
 ```json
