@@ -40,7 +40,7 @@ sql_manager parameter and pass it the [**LoggerSQL**](https://github.com/davidho
 ## **ER diagram of the logs**
 ![ER SQL diagram](https://github.com/davidhozic/discord-advertisement-framework/blob/master/documentation_src/er_diagram.png)
 
-## **Tables**:
+## **Tables**
 *(If the attribute is bold, it means it is a primary key).*
 
 - MessageLOG: <a id="dbmessagelog"></a><br>
