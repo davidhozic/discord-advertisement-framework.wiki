@@ -33,9 +33,9 @@ sql_manager parameter and pass it the [**LoggerSQL**](https://github.com/davidho
   - Automatic reconnect on disconnect ~ Retries 3 times in delays of 5 minutes, then switches to file logging
   - If tables are deleted, they are automatically recreated
   - If cached values get corrupted, they are automatically recached
-  - If there are other unhandable errors, the framework switches to file logging
+  - If there are unhandable errors, the framework switches to file logging
 
-**\*NOTE:** The database must already exist! However it can be completly empty, no need to manually create the schema.
+**\*NOTE:** The database must already exist! However it can be completely empty, no need to manually create the schema.
 
 ## **ER diagram of the logs**
 ![ER SQL diagram](https://github.com/davidhozic/discord-advertisement-framework/blob/master/documentation_src/er_diagram.png)
@@ -45,15 +45,15 @@ sql_manager parameter and pass it the [**LoggerSQL**](https://github.com/davidho
 
 - MessageLOG: <a id="dbmessagelog"></a><br>
   This table contains the actual logs of sent messages, if the message type is **DirectMESSAGE**, then all the information is stored in this table.
-  If the types are **Voice/Text**MESSAGE, then part of the log (to which channels it sent), is saved in the [**MessageChannelLOG**](#dbmessagechannellog) table.
+  If the types are **Voice/Text**MESSAGE, then part of the log (to which channels it sent), is saved in the [MessageChannelLOG](#dbmessagechannellog) table.
 
   Attributes:
   - **id**: int ~ This is an internal identificator of the log inside the database.
-  - sent_data: int ~ Foreign key pointing to a row inside the [**DataHISTORY**](#dbdatahistory) table.
-  - message_type: int ~ Foreign key identificator pointing to a entry inside the [**MessageTYPE**](#dbmessagetype) table.
-  - guild_id: int ~ (Internal id) Foreign key pointing to [**GuildUSER**](#dbguilduser) table
-  - message_mode: int ~ Foreign key pointing to [**MessageMODE**](#dbmessagemode) table. This is non-null only for [**DirectMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage) and [**TextMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage)
-  - dm_success: bit ~ Only for [**DirectMESSAGE**](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage). This is set to 1 if the sent attempt was **successful** or 0 if the sent attempt was **unsuccessful**
+  - sent_data: int ~ Foreign key pointing to a row inside the [DataHISTORY](#dbdatahistory) table.
+  - message_type: int ~ Foreign key identificator pointing to a entry inside the [MessageTYPE](#dbmessagetype) table.
+  - guild_id: int ~ (Internal id) Foreign key pointing to [GuildUSER](#dbguilduser) table
+  - message_mode: int ~ Foreign key pointing to [MessageMODE](#dbmessagemode) table. This is non-null only for [DirectMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage) and [TextMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage)
+  - dm_success: bit ~ Only for [DirectMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage). This is set to 1 if the sent attempt was **successful** or 0 if the sent attempt was **unsuccessful**
   - dM_reason: str ~  This not null only if **dm_success** is set to 0, in that case it contains the string representation of the error that caused the message send attempt to be unsuccessful.
   - timestamp: datetime ~ The timestamp of the message send attempt.
   
@@ -87,7 +87,7 @@ sql_manager parameter and pass it the [**LoggerSQL**](https://github.com/davidho
   - **id**: int ~ Internal identificator of the Guild/User inside the database.
   - snowflake_id: int ~ The discord (snowflake) identificator of the User/Guild
   - name: str ~ Name of the Guild/User
-  - guild_type: int ~ Foreign key pointing to [**GuildTYPE**](#dbguildtype) table.
+  - guild_type: int ~ Foreign key pointing to [GuildTYPE](#dbguildtype) table.
 
   <br>
   
@@ -122,18 +122,135 @@ sql_manager parameter and pass it the [**LoggerSQL**](https://github.com/davidho
   
 - MessageChannelLOG: <a id="dbmessagechannellog"></a> <br>
   Since messages can send into multiple channels, each MessageLOG has multiple channels which
-  cannot be stored inside the [**MessageLOG**](#dbmessagelog).
-  This is why this table exists. It contains channels of each [**MessageLOG**](#dbmessagelog).
+  cannot be stored inside the [MessageLOG](#dbmessagelog).
+  This is why this table exists. It contains channels of each [MessageLOG](#dbmessagelog).
 
   Attributes:
-  - **log_id**: int ~ Foreign key pointing to a row inside [**MessageLOG**](#dbmessagelog) (to which log this channel log belongs to).
-  
-  - **channel_id**  ~ Foreign key pointing to a row inside the [**CHANNEL**](#dbchannel) table.
-  
-    
+  - **log_id**: int ~ Foreign key pointing to a row inside [MessageLOG](#dbmessagelog) (to which log this channel log belongs to).
+  - **channel_id**  ~ Foreign key pointing to a row inside the [CHANNEL](#dbchannel) table.
+
+
+
+## SQL custom data types
+
+This sections contains descriptions on all SQL data types that are user-defined.
+
+### `t_tmp_channel_log`
+
+#### Description
+
+This is only used in the [sp_save_log](#sp_save_log) procedure to accept a list of channels it was attempted to send into and the reason for failure.
+
+This is a custom table type that contains attributes:
+
+- id: smallint ~ Internal DB id pointing to [CHANNEL](#dbchannel) table.
+- reason: nvarchar ~ Reason why sending to the channel failed, if it was succeessful then this is NULL.
+
+
+
+## SQL Stored Procedures (SP)
+
+This section contains the description on all the saved procedures inside the SQL database.
+
+### `sp_save_log`
+
+#### Description
+
+This procedure is used by the SQL python module to store the log instead of using SQLAlchemy for faster saving speed.
+
+```sql
+sp_save_log(@sent_data nvarchar(max),
+            @message_type smallint,
+            @guild_id smallint,
+            @message_mode smallint,
+            @dm_reason nvarchar(max),
+            @channels t_tmp_channel_log READONLY
+```
+
+- sent_data: nvarchar ~ The data that was sent (jsonized).
+- message_type: smallint~ Internal DB id that points to [MessageTYPE](#dbmessagetype) table.
+- guild_id: smallint ~ Internal DB id that points to [GuildUSER](#dbguilduser) table.
+- message_mode: smallint ~ Internal DB id that points to [MessageMODE](#dbmessagemode) table.
+- dm_reason: nvarchar ~  This can only be different from NULL if the type of message is DirectMESSAGE. In the case that the message type is DirectMESSAGE,   then this attribute is different from NULL when the send attempt failed, if send attempt succeeded, then this is NULL.
+- channels: [t_tmp_channel_log](#t_tmp_channel_log) ~ Table Valued Parameter (TVP) ~ Holds channels it was advertised into, if message type is DirectMESSAGE, this is an empty table.
+
+
+
+## SQL User Defined Functions (UDF)
+
+This section contains the description on all user defined functions inside the SQL database.
+
+### `fn_log_success_rate`
+
+#### Description
+
+This UDF can only be used for logs that have channels, so logs that originated from **TextMESSAGE** or **VoiceMESSAGE**. The UDF calculates relative success of sent channels for a specific log entry (successful channels / all channels) which is a number between 0 and 1, 0 meaning no channels succeeded and 1 meaning all channels succeeded.
+
+```sql
+fn_log_success_rate(@log_id int)
+```
+
+- log_id: int ~ The DB id of a certain log that is inside the database.
+
+#### Return
+
+The UDF returns the success rate ~ a number of type `decimal` with 5 decimals of precision.
+
+**Note:**  If id of a log that originated from **DirectMESSAGE** is given as an argument, then number 1 is always returned.
+
+
+
+### `fn_guilduser_success_rate`
+
+#### Description
+
+This UDF returns relative success rate for specific GUILD/USER based on the last few logs.
+
+Success rate is defined as (number of **fully** successful send attempts) / (number of all send attempts)
+
+```sql
+fn_log_success_rate(@snowflake_id bigint, @limit int = 1000)
+```
+
+- snowflake_id: bigint ~ Discord's identificator (snowflake id) of the USER or GUILD you want to get the success rate for
+- limit: int ~ How many of the latest logs you want to use to calculate the relative success rate
+
+#### Return
+
+The UDF returns the success rate ~ a number of type `decimal` with 5 decimals of precision.
+
+**Note:**  If no logs exist for specific GUILD/USER, 1 is returned.
+
+
+
+## SQL Views
+
+This section contains the description on all views inside the SQL database.
+
+### `vMessageLogFullDETAIL`
+
+#### Description
+
+The [MessageLOG](#dbmessagelog) table contains mostly internal DB ids which makes it hard to see anything directly from it. This is why the `vMessageLogFullDETAIL` view exists. It contains all the information inside the MessageLOG table, but expanded with actual values and not just identificators making it easier to view the content of the log.
+
+
+
+## SQL Triggers
+
+This section contains the description on all the triggers inside the SQL database.
+
+### `tr_delete_msg_log`
+
+#### Description
+
+Entries in [MessageChannelLOG](#dbmessagechannellog) get deleted if an entry inside [MessageLOG](#dbmessagelog) gets deleted due to the MessageChannelLOG table having a cascading foreign key pointing to the MessageLOG table. However reverse is not the same, the MessageLOG table does not have anything pointing to the MessageChannelLOG table meaning that cascading based on foreign keys is not possible. 
+
+This trigger's job is to delete an entry inside the MessageLOG when all the entries in MessageChannelLOG referencing it get deleted. 
+
 
 
 # **JSON File Log**
+
 The logs are written in the JSON format and saved into a JSON file, that has the name of the guild or an user you were sending messages into.
 The JSON files are fragmented by day and stored into folder "Year/Month/Day", this means that each day a new JSON file will be generated for that specific day for easier managing,
 for example, if today is 13.07.2022, the log will be saved into the file that is located in 
