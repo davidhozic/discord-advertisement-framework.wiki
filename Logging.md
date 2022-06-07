@@ -142,7 +142,7 @@ This is only used in the [sp_save_log](#sp_save_log) procedure to accept a list 
 
 This is a custom table type that contains attributes:
 
-- id: smallint ~ Internal DB id pointing to [CHANNEL](#dbchannel) table.
+- id: int ~ Internal DB id pointing to [CHANNEL](#dbchannel) table.
 - reason: nvarchar ~ Reason why sending to the channel failed, if it was succeessful then this is NULL.
 
 
@@ -160,7 +160,7 @@ This procedure is used by the SQL python module to store the log instead of usin
 ```sql
 sp_save_log(@sent_data nvarchar(max),
             @message_type smallint,
-            @guild_id smallint,
+            @guild_id int,
             @message_mode smallint,
             @dm_reason nvarchar(max),
             @channels t_tmp_channel_log READONLY
@@ -168,7 +168,7 @@ sp_save_log(@sent_data nvarchar(max),
 
 - sent_data: nvarchar ~ The data that was sent (jsonized).
 - message_type: smallint~ Internal DB id that points to [MessageTYPE](#dbmessagetype) table.
-- guild_id: smallint ~ Internal DB id that points to [GuildUSER](#dbguilduser) table.
+- guild_id: int ~ Internal DB id that points to [GuildUSER](#dbguilduser) table.
 - message_mode: smallint ~ Internal DB id that points to [MessageMODE](#dbmessagemode) table.
 - dm_reason: nvarchar ~  This can only be different from NULL if the type of message is DirectMESSAGE. In the case that the message type is DirectMESSAGE,   then this attribute is different from NULL when the send attempt failed, if send attempt succeeded, then this is NULL.
 - channels: [t_tmp_channel_log](#t_tmp_channel_log) ~ Table Valued Parameter (TVP) ~ Holds channels it was advertised into, if message type is DirectMESSAGE, this is an empty table.
