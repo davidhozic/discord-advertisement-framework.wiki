@@ -53,8 +53,7 @@ sql_manager parameter and pass it the [**LoggerSQL**](https://github.com/davidho
   - message_type: int ~ Foreign key identificator pointing to a entry inside the [MessageTYPE](#dbmessagetype) table.
   - guild_id: int ~ (Internal id) Foreign key pointing to [GuildUSER](#dbguilduser) table
   - message_mode: int ~ Foreign key pointing to [MessageMODE](#dbmessagemode) table. This is non-null only for [DirectMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage) and [TextMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworktextmessage)
-  - dm_success: bit ~ Only for [DirectMESSAGE](https://github.com/davidhozic/discord-advertisement-framework/wiki/Classes-(Objects)#frameworkdirectmessage). This is set to 1 if the sent attempt was **successful** or 0 if the sent attempt was **unsuccessful**
-  - dM_reason: str ~  This not null only if **dm_success** is set to 0, in that case it contains the string representation of the error that caused the message send attempt to be unsuccessful.
+  - dm_reason: str ~  If MessageTYPE is not DirectMESSAGE or the send attempt was successful, this is NULL, otherwise it contains the string representation of the error that caused the message send attempt to be unsuccessful.
   - timestamp: datetime ~ The timestamp of the message send attempt.
   
   <br>
